@@ -369,50 +369,47 @@ def home():
         for movie in get_upcoming()
     ]
 
+    hero = {}
 
-    hero_movie = trending_movies[0]
+    if trending_movies:
 
-    hero = {
+        hero_movie = trending_movies[0]
 
-        "id": hero_movie.get("id"),
+        hero = {
 
-        "title": hero_movie.get("title"),
+            "id": hero_movie.get("id"),
 
-        "rating": round(
-            hero_movie.get("vote_average",0),
-            1
-        ),
+            "title": hero_movie.get("title"),
 
-        "language": hero_movie.get(
-            "original_language",
-            ""
-        ).upper(),
+            "rating": round(
+                hero_movie.get("vote_average",0),
+                1
+            ),
 
-        "overview": hero_movie.get(
-            "overview",
-            ""
-        ),
+            "language": hero_movie.get(
+                "original_language",
+                ""
+            ).upper(),
 
-        "backdrop":
-        "https://image.tmdb.org/t/p/original"
-        +
-        hero_movie.get("backdrop_path","")
+            "overview": hero_movie.get(
+                "overview",
+                ""
+            ),
 
-    }
+            "backdrop":
+            "https://image.tmdb.org/t/p/original"
+            +
+            hero_movie.get("backdrop_path","")
+
+        }
 
 
     return render_template(
-
         "index.html",
-
         trending=trending,
-
         top_rated=top_rated,
-
         upcoming=upcoming,
-
         hero=hero
-
     )
 # -----------------------------
 # Search Page
