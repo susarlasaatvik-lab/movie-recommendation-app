@@ -1,44 +1,482 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <title>Movie Recommendation System</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CineVerse</title>
+
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+
 </head>
+
 
 <body>
 
-<div class="container">
 
-    <h1>🎬 Movie Recommendation System</h1>
+<!-- NAVBAR -->
 
-    <form method="POST">
-
-        <label>Select a movie:</label>
-
-        <select name="movie">
-           {% for movie in movies %}
-<option>{{ movie }}</option>
-{% endfor %}
-        </select>
-
-        <button type="submit">
-            Recommend
-        </button>
-
-    </form>
+<nav class="navbar">
 
 
-    <h2>Recommended Movies:</h2>
+<a href="/" class="logo">
 
-    <ul>
-        {% for movie in recommendations %}
-            <li>{{ movie }}</li>
-        {% endfor %}
-    </ul>
+🎬 CineVerse
+
+</a>
+
+
+
+<div class="nav-links">
+
+<a href="/">
+Home
+</a>
+
+
+<a href="/search">
+Search
+</a>
+
 
 </div>
 
+
+</nav>
+
+
+
+
+
+
+
+<!-- HERO -->
+
+
+<section class="hero"
+
+style="
+
+background-image:
+
+linear-gradient(
+to right,
+rgba(0,0,0,.9),
+rgba(0,0,0,.3)
+),
+
+url('{{ hero.backdrop }}');
+
+">
+
+
+<div class="hero-content">
+
+
+
+<h1>
+
+{{ hero.title }}
+
+</h1>
+
+
+
+
+<p>
+
+⭐ {{ hero.rating }}
+
+&nbsp;
+
+🌐 {{ hero.language }}
+
+</p>
+
+
+
+
+
+<p class="hero-description">
+
+{{ hero.overview }}
+
+</p>
+
+
+
+
+
+
+<div class="hero-buttons">
+
+
+<a href="/movie/{{ hero.id }}"
+
+class="btn btn-primary">
+
+🎬 View Details
+
+</a>
+
+
+
+<a href="/search"
+
+class="btn btn-secondary">
+
+🔍 Search Movies
+
+</a>
+
+
+</div>
+
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- MOVIE ROW FUNCTION -->
+
+
+
+<section class="section">
+
+
+<h2>
+
+🔥 Trending Movies
+
+</h2>
+
+
+
+<div class="movie-slider">
+
+<button class="slider-btn left" onclick="scrollMovies(this, -500)">
+❮
+</button>
+
+<div class="movie-row">
+
+
+
+{% for movie in trending %}
+
+
+
+<div class="movie-card">
+
+
+<a href="/movie/{{ movie.id }}">
+
+
+
+<img
+
+src="{{ movie.poster }}"
+
+alt="{{ movie.title }}"
+
+>
+
+
+
+<div class="movie-overlay">
+
+
+<h3>
+{{ movie.title }}
+</h3>
+
+
+<p>
+⭐ {{ movie.rating }}
+</p>
+
+
+<span class="play-btn">
+
+▶ View Details
+
+</span>
+
+</div>
+
+
+
+</a>
+
+
+</div>
+
+
+
+
+{% endfor %}
+
+
+
+</div>
+<button class="slider-btn right" onclick="scrollMovies(this, 500)">
+❯
+</button>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section class="section">
+
+
+<h2>
+
+⭐ Top Rated Movies
+
+</h2>
+
+
+
+<div class="movie-slider">
+
+<button class="slider-btn left" onclick="scrollMovies(this, -500)">
+❮
+</button>
+
+
+<div class="movie-row">
+
+
+{% for movie in top_rated %}
+
+
+
+<div class="movie-card">
+
+
+<a href="/movie/{{ movie.id }}">
+
+
+
+<img
+
+src="{{ movie.poster }}"
+
+alt="{{ movie.title }}"
+
+>
+
+
+
+
+<div class="movie-overlay">
+
+
+<h3>
+{{ movie.title }}
+</h3>
+
+
+<p>
+⭐ {{ movie.rating }}
+</p>
+
+
+<span class="play-btn">
+
+▶ View Details
+
+</span>
+
+</div>
+
+
+</a>
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+
+</div>
+</div>
+
+
+<button class="slider-btn right" onclick="scrollMovies(this, 500)">
+❯
+</button>
+
+
+</div>
+
+
+</section>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section class="section">
+
+
+<h2>
+
+🚀 Upcoming Movies
+
+</h2>
+
+
+
+<div class="movie-slider">
+
+
+<button class="slider-btn left" onclick="scrollMovies(this, -500)">
+    ❮
+</button>
+
+
+
+<div class="movie-row">
+
+
+
+{% for movie in upcoming %}
+
+
+
+<div class="movie-card">
+
+
+<a href="/movie/{{ movie.id }}">
+
+
+
+<img
+
+src="{{ movie.poster }}"
+
+alt="{{ movie.title }}"
+
+>
+
+
+
+<div class="movie-overlay">
+
+
+<h3>
+{{ movie.title }}
+</h3>
+
+
+<p>
+⭐ {{ movie.rating }}
+</p>
+
+
+<span class="play-btn">
+
+▶ View Details
+
+</span>
+
+
+</div>
+
+</a>
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+
+<button class="slider-btn right" onclick="scrollMovies(this, 500)">
+    ❯
+</button>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<footer>
+
+
+<p>
+
+© 2026 CineVerse | Powered by TMDB API
+
+</p>
+
+
+</footer>
+
+
+
+<script>
+
+function scrollMovies(button, amount){
+
+    const row = button.parentElement.querySelector(".movie-row");
+
+    row.scrollLeft += amount;
+
+}
+
+</script>
 </body>
 
 </html>

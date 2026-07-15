@@ -1,30 +1,101 @@
-# 🎬 Movie Recommendation System
+# 🎬 CineVerse 
 
-A machine learning-based movie recommendation web application built using Flask.
+A Netflix-style AI-powered movie recommendation web application built using **Flask**, **TMDB API**, and **Machine Learning**.
 
-## Features
+CineVerse provides users with an interactive movie discovery experience where they can search movies, view detailed information, watch trailers, explore cast details, and discover similar movies through intelligent recommendations.
 
-- Select a movie and get similar movie recommendations
-- Uses TF-IDF Vectorization for text feature extraction
-- Uses Cosine Similarity to find similar movies
-- Interactive web interface using Flask and HTML/CSS
+---
 
-## Technologies Used
+# 📌 Project Overview
 
-- Python
-- Flask
-- Pandas
-- Scikit-learn
-- HTML
-- CSS
+CineVerse  is a full-stack movie recommendation platform designed to provide a modern streaming-service-like experience.
 
-## How It Works
+The application combines:
 
-1. Movie data is loaded from a CSV file.
-2. Movie descriptions and genres are converted into numerical vectors using TF-IDF.
-3. Cosine similarity calculates similarity between movies.
-4. The application returns the most similar movies.
+- Machine Learning-based movie recommendations
+- Real-time movie data from TMDB API
+- Flask backend development
+- Responsive Netflix-inspired user interface
 
-## How to Run
+Users can:
 
-Install dependencies:
+✅ Search for movies  
+✅ View movie details  
+✅ Watch trailers  
+✅ Check ratings and genres  
+✅ Explore actors  
+✅ Discover similar movies  
+✅ View available streaming platforms  
+
+---
+
+# 🚀 Features
+
+## 🎥 Movie Discovery
+
+- Trending movies section
+- Top-rated movies
+- Upcoming movies
+- Movie search functionality
+
+---
+
+## 🤖 AI Recommendation System
+
+CineVerse uses Machine Learning techniques to recommend similar movies.
+
+Techniques used:
+
+- TF-IDF Vectorization
+- Cosine Similarity
+- Content-based filtering
+
+Recommendations are generated based on:
+
+- Movie genres
+- Keywords
+- Movie descriptions
+
+---
+
+## 🎬 Movie Details
+
+Each movie page provides:
+
+- Movie poster
+- Rating
+- Release year
+- Language
+- Overview
+- Genres
+- Trailer
+- Cast information
+- Director details
+- Writer information
+- Similar movie suggestions
+
+---
+
+## 📺 Streaming Information
+
+Users can view where movies are available:
+
+- Streaming platforms
+- Rental options
+- Purchase options
+
+Data is fetched using TMDB Watch Providers API.
+
+---
+
+## 👤 Actor Profiles
+
+CineVerse provides actor pages containing:
+
+- Actor biography
+- Profile image
+- Popular movies
+
+---
+
+# 🏗️ Application Architecture

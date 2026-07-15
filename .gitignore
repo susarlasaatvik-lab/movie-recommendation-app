@@ -1,3 +1,20 @@
-venv/
+# Python
 __pycache__/
 *.pyc
+
+# Virtual Environment
+venv/
+env/
+
+# Environment Variables
+.env
+
+# VS Code
+.vscode/
+
+# Flask
+instance/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>
+{{ actor.name }} | CineVerse
+</title>
+
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+<a href="/" class="brand">
+CineVerse 🎬
+</a>
+
+</nav>
+
+
+
+<main class="container">
+
+
+<section class="actor-profile">
+
+
+{% if profile %}
+
+<img 
+class="actor-image"
+src="{{ profile }}"
+>
+
+{% endif %}
+
+
+
+<div>
+
+<h1>
+{{ actor.name }}
+</h1>
+
+
+<p>
+🎂 Birthday:
+{{ actor.birthday }}
+</p>
+
+
+<p>
+📍 Born:
+{{ actor.place_of_birth }}
+</p>
+
+
+<h2>
+Biography
+</h2>
+
+
+<p class="overview">
+
+{{ actor.biography }}
+
+</p>
+
+
+</div>
+
+
+</section>
+
+
+
+
+<h2>
+Known For 🎬
+</h2>
+
+
+<div class="movie-grid">
+
+
+{% for movie in movies %}
+
+
+<div class="movie-card">
+
+
+<a href="/movie/{{ movie.id }}">
+
+
+<img src="{{ movie.poster }}">
+
+
+<h3>
+{{ movie.title }}
+</h3>
+
+
+<p>
+⭐ {{ movie.rating }}
+</p>
+
+
+</a>
+
+
+</div>
+
+
+{% endfor %}
+
+
+</div>
+
+
+</main>
+
+
+</body>
+
+</html>

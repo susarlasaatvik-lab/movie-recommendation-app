@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Search Movies | CineVerse</title>
+
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+
+</head>
+
+
+
+<body>
+
+
+
+<!-- NAVBAR -->
+
+
+<nav class="navbar">
+
+
+<a href="/" class="logo">
+
+🎬 CineVerse
+
+</a>
+
+
+
+
+<div class="nav-links">
+
+
+<a href="/">
+Home
+</a>
+
+
+<a href="/search">
+Search
+</a>
+
+
+
+</div>
+
+
+</nav>
+
+
+
+
+
+
+
+
+<!-- SEARCH HERO -->
+
+
+<section class="search-hero">
+
+
+<div class="search-content">
+
+
+<h1>
+
+🔍 Search Movies
+
+</h1>
+
+
+
+<p>
+
+Discover thousands of movies powered by TMDB
+
+</p>
+
+
+
+
+
+<form action="/search" method="GET">
+
+
+
+<div class="search-box">
+
+
+
+<input
+
+
+type="text"
+
+
+id="movieSearch"
+
+
+name="q"
+
+
+value="{{ query }}"
+
+
+placeholder="Search your favourite movie..."
+
+
+autocomplete="off"
+
+
+required
+
+
+
+>
+
+
+
+
+<button type="submit">
+
+Search
+
+</button>
+
+
+
+
+<div id="suggestions"></div>
+
+
+
+</div>
+
+
+
+</form>
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- RESULTS -->
+
+
+<main class="container">
+
+
+
+
+
+{% if movies %}
+
+
+
+
+
+<h2>
+
+Results for "{{ query }}"
+
+</h2>
+
+
+
+
+
+
+
+<div class="movie-row">
+
+
+
+
+
+{% for movie in movies %}
+
+
+
+
+
+
+<div class="movie-card">
+
+
+
+<a href="/movie/{{ movie.id }}">
+
+
+
+
+
+{% if movie.poster %}
+
+
+
+
+
+<img
+
+src="{{ movie.poster }}"
+
+alt="{{ movie.title }}"
+
+>
+
+
+
+
+{% else %}
+
+
+
+<div class="no-poster">
+
+🎬
+
+</div>
+
+
+
+{% endif %}
+
+
+
+
+
+
+
+<div class="movie-overlay">
+
+
+
+<h3>
+
+{{ movie.title }}
+
+</h3>
+
+
+
+<p>
+
+⭐ {{ movie.rating }}
+
+</p>
+
+
+
+{% if movie.year %}
+
+
+<span class="year-badge">
+
+{{ movie.year }}
+
+</span>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+
+
+
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+{% endfor %}
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+{% else %}
+
+
+
+
+
+<div style="text-align:center;padding:80px 20px;">
+
+
+
+<h2>
+
+No movies found
+
+</h2>
+
+
+
+
+<p>
+
+Try searching another movie.
+
+</p>
+
+
+
+
+
+<a href="/"
+
+class="btn btn-primary">
+
+
+⬅ Back Home
+
+
+</a>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+{% endif %}
+
+
+
+
+
+</main>
+
+
+
+
+
+
+
+
+
+<footer>
+
+
+
+<p>
+
+🎬 CineVerse • Powered by TMDB API • Built with Flask
+
+</p>
+
+
+
+</footer>
+
+
+
+
+
+
+
+
+
+<!-- AUTOCOMPLETE SCRIPT -->
+
+
+<script>
+
+
+
+const input = document.getElementById("movieSearch");
+
+const suggestions = document.getElementById("suggestions");
+
+
+let timer = null;
+
+
+
+
+
+input.addEventListener("input", function(){
+
+
+
+clearTimeout(timer);
+
+
+
+let query = this.value.trim();
+
+
+
+
+
+if(query.length < 2){
+
+
+suggestions.innerHTML="";
+
+return;
+
+
+}
+
+
+
+
+
+timer = setTimeout(()=>{
+
+
+
+
+
+fetch("/api/search?q=" + encodeURIComponent(query))
+
+
+
+.then(response => response.json())
+
+
+
+.then(data => {
+
+
+
+suggestions.innerHTML="";
+
+
+
+
+
+data.forEach(movie => {
+
+
+
+const div = document.createElement("div");
+
+
+
+div.className="suggestion";
+
+
+
+div.textContent = movie.title;
+
+
+
+
+
+div.onclick=function(){
+
+
+
+input.value = movie.title;
+
+
+suggestions.innerHTML="";
+
+
+
+};
+
+
+
+
+
+suggestions.appendChild(div);
+
+
+
+});
+
+
+
+})
+
+
+
+.catch(error => console.log(error));
+
+
+
+
+
+},300);
+
+
+
+
+
+});
+
+
+
+
+
+
+
+
+
+document.addEventListener("click", function(e){
+
+
+
+if(!e.target.closest(".search-box")){
+
+
+suggestions.innerHTML="";
+
+
+}
+
+
+
+});
+
+
+
+
+
+</script>
+
+
+
+
+
+</body>
+
+
+</html>

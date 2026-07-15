@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ movie.title }} | CineVerse</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+<a href="/" class="logo">
+🎬 CineVerse
+</a>
+
+
+<div class="nav-links">
+
+<a href="/">Home</a>
+
+<a href="/search">Search</a>
+
+</div>
+
+</nav>
+
+
+
+
+
+<!-- MOVIE HERO SECTION -->
+
+<section class="movie-details">
+
+
+<div class="movie-backdrop"
+
+style="
+
+background-image:
+
+linear-gradient(
+to top,
+#080808,
+rgba(0,0,0,0.2)
+),
+
+url('https://image.tmdb.org/t/p/original{{ movie.backdrop_path }}');
+
+">
+
+
+<div class="movie-page">
+
+
+
+<div class="movie-left">
+
+
+<img
+
+class="movie-poster"
+
+src="{{ poster }}"
+
+alt="{{ movie.title }}"
+
+>
+
+
+</div>
+
+
+
+
+
+<div class="movie-right">
+
+
+
+<h1>
+{{ movie.title }}
+</h1>
+
+
+
+
+<div class="movie-meta">
+
+
+<span>
+⭐ {{ movie.vote_average }}
+</span>
+
+
+<span>
+📅 {{ movie.release_date }}
+</span>
+
+
+<span>
+🌐 {{ movie.original_language|upper }}
+</span>
+
+
+</div>
+
+
+
+
+
+<h2>
+Overview
+</h2>
+
+
+<p class="overview">
+
+{{ movie.overview }}
+
+</p>
+
+
+
+
+
+<h3>
+Genres
+</h3>
+
+
+
+<div class="genre-container">
+
+
+{% for genre in movie.genres %}
+
+
+<span class="genre-badge">
+
+{{ genre.name }}
+
+</span>
+
+
+{% endfor %}
+
+
+</div>
+<hr style="margin:35px 0;border:1px solid #333;">
+
+<h2>🎬 Movie Information</h2>
+
+<div class="info-grid">
+
+    <div class="info-card">
+        <h4>Director</h4>
+        <p>{{ director }}</p>
+    </div>
+
+    <div class="info-card">
+        <h4>Writers</h4>
+        <p>{{ ", ".join(writers) }}</p>
+    </div>
+
+    <div class="info-card">
+        <h4>Runtime</h4>
+        <p>{{ movie.runtime }} min</p>
+    </div>
+
+    <div class="info-card">
+        <h4>Status</h4>
+        <p>{{ movie.status }}</p>
+    </div>
+
+    <div class="info-card">
+        <h4>Budget</h4>
+        <p>${{ "{:,}".format(movie.budget) }}</p>
+    </div>
+
+    <div class="info-card">
+        <h4>Revenue</h4>
+        <p>${{ "{:,}".format(movie.revenue) }}</p>
+    </div>
+
+    <div class="info-card">
+        <h4>Popularity</h4>
+        <p>{{ "%.1f"|format(movie.popularity) }}</p>
+    </div>
+
+    <div class="info-card">
+        <h4>Homepage</h4>
+
+        {% if movie.homepage %}
+            <a href="{{ movie.homepage }}" target="_blank" class="watch-trailer-btn">
+                🌐 Official Website
+            </a>
+        {% else %}
+            <p>Not Available</p>
+        {% endif %}
+    </div>
+
+</div>
+
+
+
+
+
+
+<div class="movie-actions">
+
+
+<a href="/search"
+class="back-btn">
+
+⬅ Browse Movies
+
+</a>
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- WATCH PROVIDERS -->
+
+<section class="watch-section">
+
+<h2>📺 Where to Watch</h2>
+
+
+{% if streaming or rent or buy %}
+
+
+    {% if streaming %}
+
+    <h3>📡 Stream</h3>
+
+    <div class="provider-grid">
+
+        {% for provider in streaming %}
+
+        <div class="provider-card">
+
+            <img
+            src="https://image.tmdb.org/t/p/w92{{ provider.logo_path }}"
+            alt="{{ provider.provider_name }}"
+            >
+
+            <p>
+            {{ provider.provider_name }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+
+
+
+    {% if rent %}
+
+    <h3>🎟 Rent</h3>
+
+    <div class="provider-grid">
+
+        {% for provider in rent %}
+
+        <div class="provider-card">
+
+            <img
+            src="https://image.tmdb.org/t/p/w92{{ provider.logo_path }}"
+            alt="{{ provider.provider_name }}"
+            >
+
+            <p>
+            {{ provider.provider_name }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+
+
+
+    {% if buy %}
+
+    <h3>🛒 Buy</h3>
+
+    <div class="provider-grid">
+
+
+        {% for provider in buy %}
+
+        <div class="provider-card">
+
+
+            <img
+            src="https://image.tmdb.org/t/p/w92{{ provider.logo_path }}"
+            alt="{{ provider.provider_name }}"
+            >
+
+
+            <p>
+            {{ provider.provider_name }}
+            </p>
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+    {% endif %}
+
+
+
+{% else %}
+
+
+<p style="color:#aaa;">
+Streaming information not available for this region.
+</p>
+
+
+{% endif %}
+
+
+</section>
+<!-- CAST SECTION -->
+
+<section class="cast-section">
+
+<h2>🎭 Top Cast</h2>
+
+<div class="cast-grid">
+
+{% if cast %}
+
+{% for actor in cast %}
+
+<a href="/actor/{{ actor.id }}" class="cast-card">
+
+    {% if actor.profile_path %}
+
+    <img
+    src="https://image.tmdb.org/t/p/w500{{ actor.profile_path }}"
+    alt="{{ actor.name }}">
+
+    {% else %}
+
+    <div class="no-profile">
+        🎬
+    </div>
+
+    {% endif %}
+
+    <h3>{{ actor.name }}</h3>
+
+    <p>{{ actor.character }}</p>
+
+</a>
+
+{% endfor %}
+
+{% else %}
+
+<p>No cast information available.</p>
+
+{% endif %}
+
+</div>
+
+</section>
+
+
+
+<!-- SIMILAR MOVIES -->
+
+
+<section class="similar-section">
+
+<h2>🍿 Similar Movies</h2>
+
+<div class="movie-slider">
+
+    <button class="slider-btn left" onclick="scrollMovies(this,-500)">
+        ❮
+    </button>
+
+    <div class="movie-row">
+
+        {% if recommendations %}
+
+            {% for movie in recommendations %}
+
+            <div class="movie-card">
+
+                <a href="/movie/{{ movie.id }}">
+
+                    {% if movie.poster %}
+
+                    <img
+                    src="{{ movie.poster }}"
+                    alt="{{ movie.title }}">
+
+                    {% else %}
+
+                    <div class="no-poster">
+                        🎬
+                    </div>
+
+                    {% endif %}
+
+                    <div class="movie-overlay">
+
+                        <h3>{{ movie.title }}</h3>
+
+                        <p>⭐ {{ movie.rating }}</p>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No similar movies found.</p>
+
+        {% endif %}
+
+    </div>
+
+    <button class="slider-btn right" onclick="scrollMovies(this,500)">
+        ❯
+    </button>
+
+</div>
+
+</section>
+
+
+
+
+
+
+
+
+<!-- TRAILER SECTION -->
+
+
+<section class="trailer-section">
+
+
+<h2>
+🎬 Official Trailer
+</h2>
+
+
+
+
+{% if trailer %}
+
+
+
+<div class="trailer-box">
+
+
+<iframe
+
+src="{{ trailer }}"
+
+title="Official Trailer"
+
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+
+allowfullscreen>
+
+</iframe>
+
+
+
+</div>
+
+
+
+
+{% else %}
+
+
+
+<p>
+
+🎬 Trailer not available.
+
+</p>
+
+
+
+
+{% endif %}
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<footer>
+
+
+<h3>
+CineVerse 🎬
+</h3>
+
+
+<p>
+
+Your ultimate destination to discover movies, trailers, cast and more.
+
+</p>
+
+
+</footer>
+<script>
+
+function scrollMovies(button, amount){
+
+    const row = button.parentElement.querySelector(".movie-row");
+
+    row.scrollBy({
+        left: amount,
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+
+
+</body>
+
+</html>
