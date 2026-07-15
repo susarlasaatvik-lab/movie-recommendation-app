@@ -349,6 +349,10 @@ def get_watch_providers(movie_id):
 # Home Page
 # -----------------------------
 
+# -----------------------------
+# Home Page
+# -----------------------------
+
 @app.route("/")
 def home():
 
@@ -382,7 +386,7 @@ def home():
             "title": hero_movie.get("title"),
 
             "rating": round(
-                hero_movie.get("vote_average",0),
+                hero_movie.get("vote_average", 0),
                 1
             ),
 
@@ -399,17 +403,23 @@ def home():
             "backdrop":
             "https://image.tmdb.org/t/p/original"
             +
-            hero_movie.get("backdrop_path","")
+            hero_movie.get("backdrop_path", "")
 
         }
 
 
     return render_template(
+
         "index.html",
+
         trending=trending,
+
         top_rated=top_rated,
+
         upcoming=upcoming,
+
         hero=hero
+
     )
 # -----------------------------
 # Search Page
