@@ -4,7 +4,7 @@ An AI-powered movie recommendation platform built with Flask and TMDB API.
 
 ## Live Demo
 
-https://cineverse-ai-r3s0.onrender.com/
+https://cineverse-ai-1-it6p.onrender.com/
 
 ## Features
 
